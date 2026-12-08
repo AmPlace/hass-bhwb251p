@@ -6,7 +6,7 @@ impedance 恒 None，绝不生成伪体脂数据。
 from __future__ import annotations
 
 from homeassistant.components.sensor import SensorEntity, SensorDeviceClass, SensorStateClass
-from homeassistant.const import UnitOfMass, UnitOfElectricResistance
+from homeassistant.const import UnitOfMass
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -60,7 +60,7 @@ class BhwbWeightSensor(_Base):
     _attr_unique_id = "bhwb251p_weight"
     _attr_name = "Weight"
     _attr_native_unit_of_measurement = UnitOfMass.KILOGRAMS
-    _attr_device_class = SensorDeviceClass.MASS
+    _attr_device_class = SensorDeviceClass.WEIGHT
     _attr_state_class = SensorStateClass.MEASUREMENT
 
     @property
@@ -76,11 +76,12 @@ class BhwbWeightSensor(_Base):
 
 
 class BhwbImpedanceSensor(_Base):
-    """未标定/非法时 None（绝不伪造），喂 BodyMiScale 用。"""
+    """人体阻抗：本机广播不含真实测量值，恒 None（unknown）。
+
+实测 1392 帧 + Fitelo 同款方案逆向证实 field2=0x1388 是电极接触二值标志，
+不是阻抗；故本实体永远不可用，绝不生成伪阻抗喂给 BodyMiScale。"""
     _attr_unique_id = "bhwb251p_impedance"
-    _attr_name = "Impedance"
-    _attr_native_unit_of_measurement = UnitOfElectricResistance.OHM
-    _attr_device_class = SensorDeviceClass.RESISTANCE
+    _attr_name = "Impedance (unavailable - no real BIA)"
     _attr_state_class = SensorStateClass.MEASUREMENT
 
     @property
@@ -95,9 +96,9 @@ class BhwbImpedanceSensor(_Base):
 
 
 class BhwbField2Sensor(_Base):
-    """字节10-11原值，仅审计；不是阻抗。"""
+    """字节10-11原值（诊断）。实测为电极接触标志：0x0000=未接触，0x1388=接触。不是阻抗。"""
     _attr_unique_id = "bhwb251p_field2_raw"
-    _attr_name = "Field2 raw (audit only)"
+    _attr_name = "Electrode contact flag (diagnostic)"
     _attr_state_class = SensorStateClass.MEASUREMENT
 
     @property
