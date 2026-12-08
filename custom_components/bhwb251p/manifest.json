@@ -1,0 +1,27 @@
+{
+  "domain": "bhwb251p",
+  "name": "BHWB251P Bluetooth Scale",
+  "codeowners": [
+    "@AmPlace"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth"
+  ],
+  "documentation": "https://github.com/AmPlace/hass-bhwb251p",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "requirements": [],
+  "bluetooth": [
+    {
+      "manufacturer_id": 673,
+      "connectable": false
+    },
+    {
+      "manufacturer_id": 417,
+      "connectable": false
+    }
+  ],
+  "version": "0.1.0",
+  "issue_tracker": "https://github.com/AmPlace/hass-bhwb251p/issues"
+}

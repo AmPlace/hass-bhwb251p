@@ -1,0 +1,6 @@
+{
+  "config": {
+    "step": { "user": { "title": "BHWB251P Scale", "description": "薄荷健康 BHWB251P 蓝牙体重秤（被动广播识别，无需配对）。" } },
+    "abort": { "already_configured": "该设备已配置" }
+  }
+}
